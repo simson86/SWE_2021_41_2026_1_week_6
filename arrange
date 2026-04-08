@@ -1,0 +1,18 @@
+#!/bin/bash
+
+for filepath in files/*; do
+
+    if [ -f "$filepath" ]; then
+        
+        filename=$(basename "$filepath")
+        
+        first_char="${filename:0:1}"
+        
+        target_dir=$(echo "$first_char" | tr '[:upper:]' '[:lower:]')
+        
+
+        if [ -d "$target_dir" ]; then
+            mv "$filepath" "$target_dir/"
+        fi
+    fi
+done
